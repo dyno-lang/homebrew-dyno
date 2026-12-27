@@ -7,8 +7,10 @@ class Dyno < Formula
     # No release is built for an Intel Mac.
     depends_on arch: :arm64
 
-    url "https://github.com/dyno-lang/dyno/releases/download/v0.5.0/dyno-macos-arm64.tar.gz"
-    sha256 "444a7b50a665c18f33e98c0dadbd6fda198340674bc3bc762dffb14bf17395c7"
+    on_arm do
+      url "https://github.com/dyno-lang/dyno/releases/download/v0.5.0/dyno-macos-arm64.tar.gz"
+      sha256 "444a7b50a665c18f33e98c0dadbd6fda198340674bc3bc762dffb14bf17395c7"
+    end
   end
 
   on_linux do
