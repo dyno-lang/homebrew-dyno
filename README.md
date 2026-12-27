@@ -7,8 +7,10 @@
 brew install dyno-lang/dyno/dyno
 ```
 
-It gets the release that is built for your computer. For an Intel Mac there is
-none, so there it builds from the source and brings Rust for that.
+It gets the release that is built for your computer: a Mac with Apple Silicon,
+or Linux on x86-64 or ARM. For an Intel Mac there is none, and Homebrew has
+stopped building for those. With Rust, Dyno builds from its source there:
+`cargo install --git https://github.com/dyno-lang/dyno`.
 
 `dyno run` needs a C compiler, which a computer with Homebrew has.
 

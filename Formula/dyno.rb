@@ -4,17 +4,11 @@ class Dyno < Formula
   license "MIT"
 
   on_macos do
-    on_arm do
-      url "https://github.com/dyno-lang/dyno/releases/download/v0.5.0/dyno-macos-arm64.tar.gz"
-      sha256 "444a7b50a665c18f33e98c0dadbd6fda198340674bc3bc762dffb14bf17395c7"
-    end
-    # No release is built for an Intel Mac, so there it comes from the source.
-    on_intel do
-      url "https://github.com/dyno-lang/dyno/archive/refs/tags/v0.5.0.tar.gz"
-      sha256 "c5b9373f94e03191d6bc16a00d6635a4d0f4a7cfd007b19cc6aa16b84fb2c3ba"
+    # No release is built for an Intel Mac.
+    depends_on arch: :arm64
 
-      depends_on "rust" => :build
-    end
+    url "https://github.com/dyno-lang/dyno/releases/download/v0.5.0/dyno-macos-arm64.tar.gz"
+    sha256 "444a7b50a665c18f33e98c0dadbd6fda198340674bc3bc762dffb14bf17395c7"
   end
 
   on_linux do
@@ -29,11 +23,7 @@ class Dyno < Formula
   end
 
   def install
-    if File.exist?("Cargo.toml")
-      system "cargo", "install", *std_cargo_args
-    else
-      bin.install "dyno"
-    end
+    bin.install "dyno"
     pkgshare.install "examples", "drivers"
   end
 
