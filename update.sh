@@ -26,7 +26,6 @@ awk -v tag="$tag" '
             sum[part[1]] = part[2]
         }
     }
-    /^  version / { sub(/"[^"]*"/, "\"" substr(tag, 2) "\"") }
     / url / {
         sub(/\/download\/v[^\/]*\//, "/download/" tag "/")
         sub(/\/tags\/v[^"]*\.tar\.gz/, "/tags/" tag ".tar.gz")

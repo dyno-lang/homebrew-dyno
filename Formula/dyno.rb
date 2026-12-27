@@ -1,7 +1,6 @@
 class Dyno < Formula
   desc "Programming language for robots"
   homepage "https://dyno-lang.org"
-  version "0.5.0"
   license "MIT"
 
   on_macos do
